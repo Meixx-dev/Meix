@@ -1,0 +1,222 @@
+<?php ob_start(); session_start(); 
+    $session_id =    $_SESSION['session_ID'];
+    $session_type =   $_SESSION['session_type'];
+  $session_address =   $_SESSION['session_Address'];
+	 $session_name=  $_SESSION['session_Name'];
+     $session_status= $_SESSION['session_Status'];
+	 
+    if($session_type != '1'){
+       header("location:login.php?e=Restricted Area");  
+    }
+    if($session_status != 'Active'){
+        header("location:login.php?e= Wait for your account to verify by the admin");  
+     }
+    ?>
+
+<?php include ('header.php'); ?>
+<body>
+    <?php include ('sidebar.php'); ?>
+    <!-- Right Panel -->
+
+    <div id="right-panel" class="right-panel">
+
+        <!-- Header-->
+        <header id="header" class="header">
+
+            <div class="header-menu">
+
+                <div class="col-sm-7">
+                    <a id="menuToggle" class="menutoggle pull-left"><i class="fa fa fa-tasks"></i></a>
+                    <div class="header-left">
+                      <div class="dropdown for-notification">
+                            
+                        </div>
+
+                       
+                    </div>
+                </div>
+
+                <div class="col-sm-5">
+                    <div class="user-area dropdown float-right">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="user-avatar rounded-circle" src="images/admin.jpg" alt="User Avatar">
+                        </a>
+
+                        <div class="user-menu dropdown-menu">
+                       
+
+                            <a class="nav-link" href="index.php"><i class="fa fa-power-off"></i> Logout</a>
+                        </div>
+                    </div>
+
+                    
+
+                </div>
+            </div>
+
+        </header><!-- /header -->
+        <!-- Header-->
+
+        <div class="breadcrumbs">
+            <div class="col-sm-4">
+                <div class="page-header float-left">
+                    <div class="page-title">
+                        <h1>Ongoing Residence Appointment</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-8">
+                <div class="page-header float-right">
+                    <div class="page-title">
+                        <ol class="breadcrumb text-right">
+                            <li class="active">Welcome, <?php echo $session_name; ?></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content mt-3">
+
+            <div class="col-sm-12">
+            <?php
+  $e = isset($_GET['e']) ? htmlspecialchars($_GET['e']) : '';
+  if (!empty($e)):  // Only show the alert if there's a message
+?>
+<div id="alertBox" class="alert alert-success alert-dismissible fade show" role="alert">
+    <span class="badge badge-pill badge-success">Success</span> <?php echo $e; ?>
+    <button type="button" class="close" onclick="closeAlert()" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<?php endif; ?>
+            </div>
+                    <?php
+                    date_default_timezone_set('Asia/Manila');
+                    $query = "
+                    SELECT 
+                        d.appointment_id,
+                        d.resident_name,
+                        d.resident_phone,
+                        d.donation_datetime
+                    FROM tbl_donations d
+                    GROUP BY d.appointment_id, d.resident_name, d.resident_phone, d.donation_date
+                    ORDER BY d.donation_datetime DESC
+                    ";
+
+                    $result = $connectDB->query($query);
+                    ?>
+ <div class="container">
+    <?php if (isset($_GET['msg'])): ?>
+      <div class="alert alert-info"><?php echo htmlspecialchars($_GET['msg']); ?></div>
+    <?php endif; ?>
+        <div class="animated fadeIn">
+        <div class="card">
+    <div class="card-body pb-0">
+        <div class="table-responsive">
+            <table id="bootstrap-data-table-export" class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+           <th>Appointment ID</th>
+         <th>Resident Name</th>
+         <th>Phone</th>
+         <th>Donation Date</th>
+         <th>Action</th>
+        </tr>
+      </thead>
+     <tbody>
+ <?php while($row = $result->fetch_assoc()): ?>
+                <tr>
+                    <td><?php echo $row['appointment_id']; ?></td>
+                    <td><?php echo htmlspecialchars($row['resident_name']); ?></td>
+                    <td><?php echo htmlspecialchars($row['resident_phone']); ?></td>
+                    <td><?php echo date("F j, Y", strtotime($row['donation_datetime'])); ?></td>
+                   <td>
+                  <a href="donation_details.php?appointment_id=<?php echo $row['appointment_id']; ?>" 
+   class="btn btn-info btn-sm"
+   onclick="window.open(this.href, 'popupWindow', 'width=800,height=600,top=100,left=100,scrollbars=yes,resizable=yes'); return false;">
+   View Details
+</a>
+
+</td>
+                </tr>
+                <?php endwhile; ?>
+</tbody>
+</table>
+        </div>
+    </div>
+</div>
+</div>
+    </div>
+
+  <!--/.col-->
+
+        
+
+
+        </div> <!-- .content -->
+    </div><!-- /#right-panel -->
+
+    <!-- Right Panel -->
+
+    <script src="vendors/jquery/dist/jquery.min.js"></script>
+    <script src="vendors/popper.js/dist/umd/popper.min.js"></script>
+    <script src="vendors/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="vendors/jquery/dist/jquery.min.js"></script>
+    <script src="vendors/popper.js/dist/umd/popper.min.js"></script>
+    <script src="vendors/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="assets/js/main.js"></script>
+
+
+    <script src="vendors/chart.js/dist/Chart.bundle.min.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/widgets.js"></script>
+    <script src="vendors/jqvmap/dist/jquery.vmap.min.js"></script>
+    <script src="vendors/jqvmap/examples/js/jquery.vmap.sampledata.js"></script>
+    <script src="vendors/jqvmap/dist/maps/jquery.vmap.world.js"></script>
+
+    <script src="vendors/chart.js/dist/Chart.bundle.min.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/widgets.js"></script>
+    <script src="vendors/jqvmap/dist/jquery.vmap.min.js"></script>
+    <script src="vendors/jqvmap/examples/js/jquery.vmap.sampledata.js"></script>
+    <script src="vendors/jqvmap/dist/maps/jquery.vmap.world.js"></script>
+    <script src="vendors/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="vendors/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <script src="vendors/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="vendors/datatables.net-buttons-bs4/js/buttons.bootstrap4.min.js"></script>
+    <script src="vendors/jszip/dist/jszip.min.js"></script>
+    <script src="vendors/pdfmake/build/pdfmake.min.js"></script>
+    <script src="vendors/pdfmake/build/vfs_fonts.js"></script>
+    <script src="vendors/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="vendors/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="vendors/datatables.net-buttons/js/buttons.colVis.min.js"></script>
+    <script src="assets/js/init-scripts/data-table/datatables-init.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+ <script src="assets/js/main.js"></script>
+
+    <script>
+        (function($) {
+            "use strict";
+
+            jQuery('#vmap').vectorMap({
+                map: 'world_en',
+                backgroundColor: null,
+                color: '#ffffff',
+                hoverOpacity: 0.7,
+                selectedColor: '#1de9b6',
+                enableZoom: true,
+                showTooltip: true,
+                values: sample_data,
+                scaleColors: ['#1de9b6', '#03a9f5'],
+                normalizeFunction: 'polynomial'
+            });
+        })(jQuery);
+    </script>
+
+
+
+</body>
+</html>

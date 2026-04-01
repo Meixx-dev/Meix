@@ -1,0 +1,30 @@
+2/12/2025
+
+Admin
+
+- dashboard gin island lng UI
+- direct lng nlng ang bhw kag resident sa sidebar
+- gin buhinan lng input ang bhw registration (register_bhw.php)
+* plano pa lainon ang i generate nga code sa bhw 
+- sa reports admin_resinfo2.php na ang updated, resident and emergency donation wala pa natapos butngan filtering parehos sa iban
+- base sa recommendation ni sir wayne isahon nlng ka section ang appointment kag emergency donation, d pani sure
+
+!!important!!
+- change lng NULL ang password sa tbl_users sa db, goods na dayun
+
+BHW
+
+- register_resident.php dugangan pana household head per balay, basta way ko pa na tapos kuti
+- optional guro dugang pwede log in email or code sa bhw account
+- gn kakas nlng ang isa ka resident dashboard kay daw same mnlng function
+- add_residence.php kakson pa ang status 
+
+Resident
+
+- ara kay jai
+
+additional (?)
+- maoptional log in bhw
+- redesign guro ang log in page??
+
+
